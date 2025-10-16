@@ -10,7 +10,25 @@ public class HandleCollisions : MonoBehaviour
         // Apply logic to bullets
         if (b != null)
         {
-            b.reflect(col.GetContact(0).normal);
+            Health h = col.gameObject.GetComponent<Health>();
+            bool invul = false;
+
+            bool isSame = col.gameObject.tag == b.gameObject.tag;
+            if (h != null) {
+                invul = h.isInvulnerable;
+            }
+
+            // reflect only if invulnerable
+            if (invul || col.gameObject.tag == "Cenario")
+            {
+                b.reflectAndChange(col.GetContact(0).normal, col.gameObject);
+            }
+
+            // destroy bullet if it hits same team, doesn't deal damage
+            if (isSame)
+            {
+                Destroy(b.gameObject);
+            }
         }
 
         // Apply logic to health, if it gets shot
@@ -18,7 +36,11 @@ public class HandleCollisions : MonoBehaviour
             
             Bullet b0 = col.gameObject.GetComponent<Bullet>();
 
-            if (b0 != null) {
+            bool isSame = col.gameObject.tag == h.gameObject.tag;
+
+            // if the colliding object really is a bullet
+            // and knows if the bullet belongs to the enemy or the player. it doesn't hurt the enemy if another enemy shot the bullet
+            if (b0 != null && ! isSame ) {
                 h.ApplyDamage(b0.damage);
             }
         }

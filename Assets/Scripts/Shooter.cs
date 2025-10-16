@@ -13,6 +13,7 @@ public class Shooter : MonoBehaviour
         Bullet b = i.GetComponent<Bullet>();
         if (b != null) {
             b.SetDirection(direction, shootSpeed);
+            b.tag = gameObject.tag;
         }
 
         i.transform.position = transform.position + direction * 1.1f; ;

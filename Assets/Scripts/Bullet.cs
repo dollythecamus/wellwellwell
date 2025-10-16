@@ -26,6 +26,12 @@ public class Bullet : MonoBehaviour
         }
     }
 
+    public void reflectAndChange(Vector3 normal, GameObject other)
+    { 
+        reflect(normal);
+        this.gameObject.tag = other.tag;
+    }
+
     void Update()
     {
         lifetime += Time.deltaTime;

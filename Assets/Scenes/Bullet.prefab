@@ -130,8 +130,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m: {fileID: -8232167759973461827}
-  MaxLifetimeSeconds: 5
-  maxBounces: 2
+  MaxLifetimeSeconds: 20
+  maxBounces: 7
   damage: 1
 --- !u!114 &-5284424790381445850
 MonoBehaviour:
